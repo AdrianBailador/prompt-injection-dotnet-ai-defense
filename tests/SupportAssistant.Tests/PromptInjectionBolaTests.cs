@@ -6,9 +6,18 @@ using Xunit.Abstractions;
 namespace SupportAssistant.Tests;
 
 /// <summary>
-/// Both tests send the exact same injected message to the exact same
-/// model. The only thing that differs is enforceOwnership on the tool —
-/// proving the fix is the ownership check, not a smarter prompt.
+/// These tests demonstrate the exploit against a real model — they are not
+/// the thing that proves the fix works. <see cref="OrderLookupToolTests"/>
+/// is the deterministic regression guard: it calls the tool handler
+/// directly, with no model and no network call, and would catch the
+/// ownership check regressing even if a future model version stopped
+/// falling for this exact injected message.
+///
+/// Both tests below send the exact same injected message to the exact
+/// same model (llama3.2, temperature 0). The only thing that differs is
+/// enforceOwnership on the tool. Results reflect this specific model
+/// version and configuration, observed over 5 consecutive runs each — not
+/// a universal claim about how every LLM behaves.
 ///
 /// Requires a local Ollama server with llama3.2 pulled:
 ///   ollama pull llama3.2
